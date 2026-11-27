@@ -1,0 +1,35 @@
+// Active: 1795731347194@@teste@null@teste
+db("teste")
+.collection("aula")
+.aggregate([
+    {
+        $group: {
+            _id: "$idade",
+            total: {$sum: 1},
+            pessoas: {$push: "$$ROOT"}
+        }
+    }
+])
+
+
+db("teste")
+.collection("aula")
+.aggregate([
+    {
+        $group: {
+            _id: {
+                $cond:{
+                    if: {
+                         $regexMatch: {
+                            input: "$nome",
+                            regex:  "ar"                    
+                }
+            },
+            then: "Com AR",
+            else: "Sem AR"
+        }
+    },
+    mediaIdade: { $avg: "$idade"}
+    }
+    }
+])

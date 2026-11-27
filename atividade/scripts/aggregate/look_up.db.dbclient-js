@@ -1,0 +1,24 @@
+// Active: 1795731347194@@teste@null@teste
+db("teste")
+.collection("uc")
+.aggregate([
+    {
+        $lookup: {
+            from: "aula",
+            localField: "professor",
+            foreignField: "_id",
+            as: "Professor"
+        }
+    },
+    {
+        $lookup: {
+            from: "aula",
+            localField: "alunos",
+            foreignField: "_id",
+            as: "Alunos"
+        }
+    },
+    {
+        $unwind: "$alunos"
+    }
+])

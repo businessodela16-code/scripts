@@ -1,0 +1,24 @@
+// Active: 1795731347194@@teste@null@teste
+db("teste")
+.collection("uc").insertMany(
+    [
+        {
+            nome: "Banco de dados",
+            professor: ObjectID('6b0621609118cd739dbbaa22'),
+            alunos: [ObjectID('6b0621b99118cd739dbbaa23'), ObjectID('6b0621b99118cd739dbbaa24'),
+                 ObjectID('6b0621b99118cd739dbbaa26')]
+        },
+        {
+            nome: "Aplicativos",
+            professor: ObjectID('6b0621609118cd739dbbaa22'),
+            alunos: [ObjectID('6b0621b99118cd739dbbaa23'),ObjectID('6b0621b99118cd739dbbaa24'),
+                 ObjectID('6b0621b99118cd739dbbaa26')]
+        },
+        {
+            nome: "Iot",
+            professor: ObjectID('6b0621609118cd739dbbaa22'),
+            alunos: [ObjectID('6b0621b99118cd739dbbaa23'),
+                 ObjectID('6b0621b99118cd739dbbaa26')]
+        }
+    ]
+)

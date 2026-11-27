@@ -1,0 +1,10 @@
+// Active: 1795731347194@@teste@null@teste
+db("teste")
+.collection("aula")
+.aggregate([
+    {
+        $match: {
+            nome: "Marco",
+        }
+    }
+])

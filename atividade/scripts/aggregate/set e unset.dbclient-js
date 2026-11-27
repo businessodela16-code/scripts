@@ -1,0 +1,24 @@
+// Active: 1795731347194@@teste@null@teste
+db("teste")
+.collection("aula")
+.aggregate([
+    {
+        $set: {
+            nomeCompleto: "$nome",
+        }
+    }
+])
+
+// para retirar o campo.
+db("teste")
+.collection("aula")
+.aggregate([
+    {
+        $set: {
+            nomeCompleto: "$nome",
+        }
+    },
+    {
+        $unset: ["nome"]
+    }
+])

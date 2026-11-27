@@ -1,0 +1,18 @@
+// Active: 1795731347194@@teste@null@teste
+db("teste")
+.collection("aula")
+.aggregate([
+    {
+        $sort: {
+            nome: -1
+        }
+    },
+    {
+        $skip: 1
+
+    },
+    {
+        $limit: 3
+    }
+    
+])
